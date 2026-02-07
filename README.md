@@ -1,16 +1,57 @@
-# React + Vite
+# Post-Discharge Recovery Monitoring Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A comprehensive web application designed to bridge the gap between hospital discharge and full recovery. This system enables patients to log their daily vitals and symptoms while providing doctors with a real-time dashboard powered by AI to monitor patient risk levels and recovery trends.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### For Patients
+*   **Intuitive Setup**: Easy on-boarding with surgery details and profile creation.
+*   **Daily Check-ins**: Simple interface to log Pain Levels, Body Temperature, Heart Rate, and Activity Levels.
+*   **Visual Progress**: Charts and summaries to track personal recovery.
 
-## React Compiler
+### For Doctors
+*   **Secure Portal**: Role-based authentication (Doctor Login) to access patient records.
+*   **Real-Time Dashboard**:
+    *   **Risk Stratification**: Patients are automatically categorized by risk (Green/Yellow/Red) based on vitals.
+    *   **Live Updates**: "Background Pipeline" simulates real-time data ingestion for active monitoring.
+*   **AI Insights**: Integrated **Groq AI** analyzes patient data trends to generate clinical summaries and risk assessments (e.g., "Rising sharp pain with fever indicates potential infection").
+*   **Patient Details**: detailed view of history, vitals charts, and AI-generated action items.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technical Stack
+*   **Frontend**: React + Vite (Fast, modern UI development)
+*   **State Management**: Zustand (Lightweight, persisted state)
+*   **Styling**: Plain CSS / Inline Styles (Custom, premium aesthetics)
+*   **AI Integration**: Groq API (Llama-3 model for clinical text analysis)
+*   **Icons**: Lucide React
 
-## Expanding the ESLint configuration
+## ⚡ Quick Start
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  **Clone the repository**:
+    ```bash
+    git clone https://github.com/Yaswanthbhathrasamy/Post_Discharge_Recovery_Monitoring_Assistant.git
+    cd Post_Discharge_Recovery_Monitoring_Assistant
+    ```
+
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
+
+3.  **Configure Environment**:
+    Create a `.env` file in the root directory and add your Groq API Key:
+    ```env
+    VITE_GROQ_API_KEY=your_groq_api_key_here
+    ```
+
+4.  **Run the application**:
+    ```bash
+    npm run dev
+    ```
+
+## 🔐 Credentials (Demo)
+*   **Doctor Login**:
+    *   Username: `chief`
+    *   Password: `chief123`
+
+## 🧠 Background Pipeline
+The app includes a `BackgroundPipeline` service that runs while the application is open. It simulates incoming data from "connected devices" (mock patients) and triggers AI analysis automatically when significant changes occur.
