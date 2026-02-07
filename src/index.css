@@ -1,0 +1,123 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Premium Medical Palette */
+  --color-bg-main: #f8fafc; /* Slate 50 */
+  --color-bg-card: #ffffff;
+  --color-text-primary: #1e293b; /* Slate 800 */
+  --color-text-secondary: #64748b; /* Slate 500 */
+  
+  --color-brand: #0f766e; /* Teal 700 - Trustworthy, Calm */
+  --color-brand-light: #ccfbf1; /* Teal 100 */
+  
+  --color-success: #10b981; /* Emerald 500 */
+  --color-warning: #f59e0b; /* Amber 500 */
+  --color-danger: #ef4444; /* Red 500 */
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg-main);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* Layout Utilities */
+.container {
+  max-width: 600px; /* Mobile-first approach for patients */
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Card Styling - Glassmorphism hint */
+.card {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(0,0,0,0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Typography */
+h1 { font-size: 1.875rem; font-weight: 700; color: var(--color-text-primary); margin-bottom: 0.5rem; letter-spacing: -0.025em; }
+h2 { font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem; letter-spacing: -0.025em; }
+h3 { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
+p { color: var(--color-text-secondary); margin-bottom: 1rem; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--color-brand);
+  color: white;
+}
+.btn-primary:hover {
+  background-color: #0d9488; /* Teal 600 */
+}
+
+.btn-secondary {
+  background-color: white;
+  color: var(--color-text-primary);
+  border: 1px solid #e2e8f0;
+}
+.btn-secondary:hover {
+  background-color: #f1f5f9;
+}
+
+/* Inputs */
+input, select {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #cbd5e1; /* Slate 300 */
+  margin-bottom: 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  box-sizing: border-box; /* Fix width issues */
+}
+
+input:focus {
+  outline: 2px solid var(--color-brand-light);
+  border-color: var(--color-brand);
+}
+
+/* Status Indicators */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.status-green { background-color: #d1fae5; color: #065f46; }
+.status-yellow { background-color: #fef3c7; color: #92400e; }
+.status-red { background-color: #fee2e2; color: #991b1b; }
